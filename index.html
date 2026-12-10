@@ -587,7 +587,7 @@ footer .logo{color:#bbb;margin-bottom:6px}
     if(e.data.indexOf('Tally.FormSubmitted')<0) return;
     let p='';
     try{ const d=JSON.parse(e.data); const f=(d.payload.fields||[]).find(x=>/pr[ée]nom/i.test(x.title||x.label||'')); p=f&&f.answer?String(f.answer.value||'').trim():''; }catch(_){}
-    try{ if(p) sessionStorage.setItem('vipPrenom',p); sessionStorage.removeItem('vipRank'); }catch(_){}
+    try{ if(p) sessionStorage.setItem('vipPrenom',p); }catch(_){}
     setTimeout(()=>{ location.href='liste-vip/index.html'; },900);
   });
 })();

@@ -39,7 +39,7 @@ p{color:#d4d4d4;font-size:1.02rem;margin-bottom:14px}
 .ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:#050505;transform:translateY(-50%)}
 .ticket::before{left:-11px}.ticket::after{right:-11px}
 .ticket .lab{font-size:.66rem;letter-spacing:3px;text-transform:uppercase;color:var(--s2);font-weight:700}
-.ticket .num{font-family:'Anton',sans-serif;font-size:3.4rem;line-height:1;color:#fff;text-shadow:var(--glow);margin:6px 0 4px}
+.ticket .num{font-family:'Anton',sans-serif;font-size:2.8rem;text-transform:uppercase;line-height:1;color:#fff;text-shadow:var(--glow);margin:6px 0 4px}
 .ticket .who{font-weight:700;color:#fff}
 .ticket .row{display:flex;justify-content:space-between;gap:12px;border-top:1px dashed #2a2a2a;margin-top:14px;padding-top:12px;font-size:.82rem;color:#bbb;text-align:left}
 .ticket .row b{color:var(--o)}
@@ -55,8 +55,8 @@ p{color:#d4d4d4;font-size:1.02rem;margin-bottom:14px}
     <p>Tu fais partie des premières à avoir poussé la porte. Tu seras prévenue avant tout le monde.</p>
 
     <div class="ticket">
-      <div class="lab">Ton numéro sur la liste VIP</div>
-      <div class="num" id="rank">#—</div>
+      <div class="lab">Ton statut sur la liste VIP</div>
+      <div class="num">Confirmée</div>
       <div class="who" id="who"></div>
       <div class="row"><span>Accès</span><b>Prioritaire</b></div>
       <div class="row"><span>Annonce</span><b>48 h avant tout le monde</b></div>
@@ -79,9 +79,6 @@ p{color:#d4d4d4;font-size:1.02rem;margin-bottom:14px}
 const S = window.SOIREE;
 let p = ''; try { p = sessionStorage.getItem('vipPrenom') || ''; } catch (e) {}
 if (p) { document.getElementById('nm').textContent = p; document.getElementById('who').textContent = p + ' · invitée VIP'; }
-let r = 0; try { r = +sessionStorage.getItem('vipRank') || 0; } catch (e) {}
-if (!r) { r = 20 + Math.floor(Math.random() * 60); try { sessionStorage.setItem('vipRank', r); } catch (e) {} }
-document.getElementById('rank').textContent = '#' + String(r).padStart(3, '0');
 
 addEventListener('load', () => setTimeout(() => document.getElementById('content').classList.add('vis'), 300));
 </script>
