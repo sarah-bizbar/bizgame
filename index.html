@@ -512,7 +512,7 @@ footer .logo{color:#bbb;margin-bottom:6px}
     <p class="lead rv">Il n'y a qu'une seule façon de le savoir. Entrer dans la pièce.</p>
     <p class="lead rv"><b>Inscris-toi gratuitement sur la liste d'attente</b> pour recevoir les infos avant tout le monde et prendre une longueur d'avance sur la partie.</p>
     <div class="wl rv" id="wl">
-      <iframe id="tallyWl" data-tally-src="https://tally.so/embed/EqPkxo?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="560" frameborder="0" marginheight="0" marginwidth="0" title="Liste d'attente · Qui sont les arnaqueuses ?"></iframe>
+      <iframe id="tallyWl" src="https://tally.so/embed/EqPkxo?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" width="100%" height="560" frameborder="0" marginheight="0" marginwidth="0" title="Liste d'attente · Qui sont les arnaqueuses ?"></iframe>
       <p class="under">C'est gratuit et sans engagement · Une soirée exceptionnelle signée Le Biz Bar</p>
     </div>
   </div>
@@ -580,12 +580,10 @@ footer .logo{color:#bbb;margin-bottom:6px}
 <script>
 /* Liste d'attente : formulaire Tally intégré. Après l'inscription, on ouvre la Liste VIP avec son prénom. */
 (function(){
-  const sc=document.createElement('script'); sc.src='https://tally.so/widgets/embed.js';
-  sc.onload=()=>{ if(window.Tally) Tally.loadEmbeds(); };
-  sc.onerror=()=>{ document.querySelectorAll('iframe[data-tally-src]:not([src])').forEach(f=>f.src=f.dataset.tallySrc); };
-  document.body.appendChild(sc);
   window.addEventListener('message',e=>{
-    if(typeof e.data!=='string'||e.data.indexOf('Tally.FormSubmitted')<0) return;
+    if(typeof e.data!=='string'||e.data.indexOf('Tally.')<0) return;
+    if(e.data.indexOf('Tally.Resize')>=0){ try{ const h=JSON.parse(e.data).payload.height; if(h) document.getElementById('tallyWl').style.height=h+'px'; }catch(_){} return; }
+    if(e.data.indexOf('Tally.FormSubmitted')<0) return;
     let p='';
     try{ const d=JSON.parse(e.data); const f=(d.payload.fields||[]).find(x=>/pr[ée]nom/i.test(x.title||x.label||'')); p=f&&f.answer?String(f.answer.value||'').trim():''; }catch(_){}
     try{ if(p) sessionStorage.setItem('vipPrenom',p); sessionStorage.removeItem('vipRank'); }catch(_){}
